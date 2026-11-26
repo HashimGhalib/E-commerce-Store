@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createCategorySchema } from "../validators/schemas";
+import { createCategorySchema } from "../validators/category.validator";
 import { validate } from "../middlewares/validate.middleware";
 import {
     createCategory,

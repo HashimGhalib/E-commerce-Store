@@ -1,8 +1,8 @@
-
 import { Button } from "@/components/ui/button";
 import ReviewSection from "@/components/reviews/ReviewSection";
+import { ProductGallery } from "@/components/product/ProductGallery";
+
 import { getProductBySlug } from "@/lib/api";
-import Image from "next/image";
 
 interface ProductPageProps {
     params: Promise<{ slug: string }>;
@@ -15,6 +15,7 @@ export default async function ProductDetailPage({
 
     const product = await getProductBySlug(slug);
 
+    // Product not found.
     if (!product) {
         return (
             <main className="container mx-auto px-4 py-16 text-center">
@@ -30,51 +31,58 @@ export default async function ProductDetailPage({
     }
 
     return (
-        <main className="container mx-auto max-w-7xl px-2 py-8 sm:px-4 lg:px-8">
-            {/* Product Details */}
-            <div
-                key={String(product._id)}
-                className="flex flex-col gap-10 p-4 md:flex-row md:justify-center"
-            >
-                <Image
-                    src={product.image[0]}
-                    alt={product.name}
-                    width={500}
-                    height={500}
-                    className="h-auto w-full rounded-lg md:h-100 md:w-1/2 lg:w-1/3"
-                    priority
-                />
+        <main className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            {/* Product details */}
+            <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
 
-                <div className="flex flex-col justify-between gap-10 md:justify-center">
-                    <div className="flex flex-col gap-4">
-                        <h1 className="font-heading text-lg font-bold md:text-5xl">
+                {/* Product gallery */}
+                <div className="min-w-0">
+                    <ProductGallery
+                        key={String(product._id)}
+                        images={product.image ?? []}
+                        productName={product.name}
+                    />
+                </div>
+
+                {/* Product information */}
+                <div className="flex min-w-0 flex-col gap-8 py-2 lg:py-6">
+                    <div className="space-y-5">
+                        {/* Product name */}
+                        <h1 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
                             {product.name}
                         </h1>
 
-                        <p className="w-3/4 text-sm text-muted-foreground md:w-full md:text-md">
+                        {/* Product description */}
+                        <p className="text-sm leading-7 text-muted-foreground sm:text-base">
                             {product.description}
                         </p>
 
-                        <p className="text-lg font-bold text-primary md:text-2xl">
-                            ${product.price}
+                        {/* Product price */}
+                        <p className="text-2xl font-bold text-primary sm:text-3xl">
+                            ${product.price.toFixed(2)}
                         </p>
                     </div>
 
-                    <Button
-                        size="lg"
-                        className="self-end rounded-full px-5 text-md md:self-start"
-                    >
-                        Add to Cart
-                    </Button>
+                    {/* Add to cart */}
+                    <div className="flex flex-col gap-4 border-t border-border pt-6">
+                        <Button
+                            size="lg"
+                            className="w-full rounded-full px-6 text-base sm:w-fit"
+                        >
+                            Add to Cart
+                        </Button>
+                    </div>
                 </div>
-            </div>
+            </section>
 
-            {/* Product Reviews */}
-            <ReviewSection
-                productId={product._id.toString()}
-                averageRating={product.ratingsAverage ?? 0}
-                totalReviews={product.ratingsCount ?? 0}
-            />
+            {/* Product reviews */}
+            <section className="mt-16 border-t border-border pt-10 sm:mt-20">
+                <ReviewSection
+                    productId={product._id.toString()}
+                    averageRating={product.ratingsAverage ?? 0}
+                    totalReviews={product.ratingsCount ?? 0}
+                />
+            </section>
         </main>
     );
 }

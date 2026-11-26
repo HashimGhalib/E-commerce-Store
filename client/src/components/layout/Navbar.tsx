@@ -66,13 +66,6 @@ export function Navbar() {
                         >
                             Products
                         </Link>
-
-                        <Link
-                            href="/categories"
-                            className="transition-colors hover:text-primary"
-                        >
-                            Categories
-                        </Link>
                     </nav>
 
                     <div className="w-full max-w-sm">
@@ -89,12 +82,14 @@ export function Navbar() {
                             <div className="h-9 w-20 animate-pulse rounded-md bg-muted" />
                         ) : isAuthenticated ? (
                             <>
-                                <div className="flex items-center gap-2 text-sm font-medium">
-                                    <User className="h-4 w-4 text-muted-foreground" />
-                                    <span className="max-w-28 truncate">
-                                        {user?.firstName}
-                                    </span>
-                                </div>
+                                <Link href="/account">
+                                    <div className="flex items-center gap-2 text-sm font-medium">
+                                        <User className="h-4 w-4 text-muted-foreground" />
+                                        <span className="max-w-28 truncate">
+                                            {user?.firstName}
+                                        </span>
+                                    </div>
+                                </Link>
 
                                 {user?.role === "admin" && (
                                     <Link href="/admin">
@@ -172,14 +167,6 @@ export function Navbar() {
                                         className="w-full py-2 hover:text-primary"
                                     >
                                         Products
-                                    </Link>
-
-                                    <Link
-                                        href="/categories"
-                                        onClick={handleClose}
-                                        className="w-full py-2 hover:text-primary"
-                                    >
-                                        Categories
                                     </Link>
 
                                     <Link

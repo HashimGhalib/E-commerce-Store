@@ -2,6 +2,7 @@ import express, { Request, Response, NextFunction } from "express";
 import helmet from "helmet";
 import morgan from "morgan";
 import corsConfig from "./config/corsConfig";
+import connectDB from "./config/db";
 
 import productRoutes from "./routes/product.routes";
 import categoryRoutes from "./routes/category.routes";
@@ -30,8 +31,15 @@ app.use(express.json()); // Parses JSON request bodies.
 app.use(express.urlencoded({ extended: true })); // Parses URL-encoded form data.
 app.use(cookieParser());
 
-// Register your routes after these middleware.
-
+// Connect to MongoDB before processing API requests.
+app.use(async (_req: Request, _res: Response, next: NextFunction) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
 
 // Register API Endpoints
 app.use("/api/products", productRoutes);

@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { Category } from "../models/Category.model";
 import { ApiResponse as IApiResponse, ICategory, CategoryTreeItem } from "shared";
-import { CreateCategoryInput } from "../validators/schemas";
+import { CreateCategoryInput } from "../validators/category.validator";
 import slugify from "slugify";
 import { ApiResponse } from "../utils/ApiResponse";
 

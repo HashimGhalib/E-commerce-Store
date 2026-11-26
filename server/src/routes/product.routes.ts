@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createProductSchema } from "../validators/schemas";
+import { createProductSchema } from "../validators/product.validator";
 import { validate } from "../middlewares/validate.middleware";
 import {
     createProduct,

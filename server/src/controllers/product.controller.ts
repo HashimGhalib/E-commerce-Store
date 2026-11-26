@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import { Types } from "mongoose";
 import { Product } from "../models/Product.model";
 import { Category } from "../models/Category.model";
-import { CreateProductInput } from "../validators/schemas";
+import { CreateProductInput } from "../validators/product.validator";
 import slugify from "slugify";
 import { ApiError } from "../utils/ApiError";
 import { ApiResponse } from "../utils/ApiResponse";

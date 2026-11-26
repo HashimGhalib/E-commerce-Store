@@ -54,18 +54,6 @@ const productSchema = new Schema<IProduct>(
             default: 0
         },
         variants: [variantSchema],
-
-        ratingsAverage: {
-            type: Number,
-            default: 0,
-            min: 0,
-            max: 5,
-        },
-        ratingsCount: {
-            type: Number,
-            default: 0,
-            min: 0,
-        },
     },
     { timestamps: true }
 );

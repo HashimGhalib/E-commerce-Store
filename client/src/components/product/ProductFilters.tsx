@@ -52,6 +52,11 @@ export function ProductFilters({ categories = [] }: ProductFiltersProps) {
         [searchParams, pathname, router]
     );
 
+    // Keep search input synchronised with URL changes
+    useEffect(() => {
+        setSearchTerm(initialSearch);
+    }, [initialSearch]);
+
     // Debounce search input changes before updating URL
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -149,7 +154,7 @@ export function ProductFilters({ categories = [] }: ProductFiltersProps) {
                                 key={String(cat._id)}
                                 type="button"
                                 onClick={() => updateQueryParam("category", String(cat._id))}
-                                className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm text-left transition-colors ${activeCategory === (cat.slug || cat.name)
+                                className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm text-left transition-colors ${activeCategory === String(cat._id)
                                     ? "bg-primary text-primary-foreground font-semibold"
                                     : "hover:bg-muted text-foreground"
                                     }`}

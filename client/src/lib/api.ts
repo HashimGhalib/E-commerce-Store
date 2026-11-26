@@ -4,12 +4,26 @@ import type { PaginatedResponse, ReviewResponse } from "shared";
 
 // ─── Base API URL ─────────────────────────────────────────────────────────────
 
+
 export function getApiBaseUrl(): string {
-    return (
-        process.env.NEXT_PUBLIC_API_URL ||
-        "http://localhost:5000/api"
-    );
+    // 1. Browser requests
+    // Use the same domain as the frontend.
+    if (typeof window !== "undefined") {
+        return process.env.NEXT_PUBLIC_API_URL || "/api";
+    }
+
+    // 2. Server-side requests on Vercel
+    // VERCEL_URL is provided automatically by Vercel.
+    if (process.env.VERCEL_URL) {
+        return `https://${process.env.VERCEL_URL}/api`;
+    }
+
+    // 3. Server-side requests during local development
+    return process.env.NEXT_PUBLIC_API_URL?.startsWith("http")
+        ? process.env.NEXT_PUBLIC_API_URL
+        : "http://localhost:5000/api";
 }
+
 
 // ─── HTTP Error Handler ──────────────────────────────────────────────────────
 

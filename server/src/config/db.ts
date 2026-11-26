@@ -1,19 +1,29 @@
-// server/src/config/db.ts
+
 import mongoose from "mongoose";
 import env from "./env";
 
-const { MONGO_URI } = env();
+let connectionPromise: Promise<typeof mongoose> | null = null;
 
 const connectDB = async (): Promise<void> => {
-    try {
-        await mongoose.connect(MONGO_URI);
-        console.log("MongoDB Connected Successfully");
-    } catch (error) {
-        const errorMessage =
-            error instanceof Error ? error.message : "Unknown error occurred";
-        console.error(`Error: ${errorMessage}`);
-        process.exit(1);
+    // Return immediately if already connected.
+    if (mongoose.connection.readyState === 1) {
+        return;
     }
+
+    // Reuse an existing connection attempt.
+    if (!connectionPromise) {
+        const { MONGODB_URI } = env();
+
+        connectionPromise = mongoose
+            .connect(MONGODB_URI)
+            .catch((error: unknown) => {
+                connectionPromise = null;
+                throw error;
+            });
+    }
+
+    await connectionPromise;
+    console.log("MongoDB Connected Successfully");
 };
 
 export default connectDB;
