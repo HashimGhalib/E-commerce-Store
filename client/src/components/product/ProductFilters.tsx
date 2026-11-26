@@ -27,7 +27,11 @@ export function ProductFilters({ categories = [] }: ProductFiltersProps) {
     const activeSort = searchParams.get("sort") || "";
     const initialSearch = searchParams.get("search") || "";
 
+    // Initialise search state from URL
     const [searchTerm, setSearchTerm] = useState(initialSearch);
+
+    // Synchronise search state when URL changes
+    const [previousSearch, setPreviousSearch] = useState(initialSearch);
 
     // Helper to update URL search params immutably
     const updateQueryParam = useCallback(
@@ -52,10 +56,11 @@ export function ProductFilters({ categories = [] }: ProductFiltersProps) {
         [searchParams, pathname, router]
     );
 
-    // Keep search input synchronised with URL changes
-    useEffect(() => {
+
+    if (initialSearch !== previousSearch) {
+        setPreviousSearch(initialSearch);
         setSearchTerm(initialSearch);
-    }, [initialSearch]);
+    }
 
     // Debounce search input changes before updating URL
     useEffect(() => {
@@ -67,7 +72,6 @@ export function ProductFilters({ categories = [] }: ProductFiltersProps) {
 
         return () => clearTimeout(timer);
     }, [searchTerm, initialSearch, updateQueryParam]);
-
     const clearAllFilters = () => {
         setSearchTerm("");
         router.push(pathname, { scroll: false });
